@@ -24,6 +24,7 @@ function loadData() {
         leaves = d.leaves || [];
         students.forEach(function(s) { if (s.active === undefined) s.active = true; });
         mergeSeedLeaves();
+        mergeSeedPayments();
         applyDataFixes();
         return;
       }
@@ -65,6 +66,21 @@ function mergeSeedLeaves() {
     // 学员必须存在于当前名单
     if (!students.some(function(s) { return s.id === sd.studentId; })) return;
     leaves.push({id:sd.id, studentId:sd.studentId, leaveDate:sd.leaveDate, returnDate:sd.returnDate, totalDays:sd.totalDays, effectiveDays:sd.effectiveDays});
+    added = true;
+  });
+  if (added) saveData();
+}
+
+// 把内置种子缴费记录补录到设备已有数据中（按 id 去重，不覆盖用户操作）
+function mergeSeedPayments() {
+  var seeds = [
+    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"}
+  ];
+  var added = false;
+  seeds.forEach(function(sp) {
+    if (payments.some(function(p) { return p.id === sp.id; })) return;
+    if (!students.some(function(s) { return s.id === sp.studentId; })) return;
+    payments.push({id:sp.id, studentId:sp.studentId, amount:sp.amount, date:sp.date, days:sp.days, leaveDays:sp.leaveDays, expiry:sp.expiry, note:sp.note});
     added = true;
   });
   if (added) saveData();
@@ -122,7 +138,7 @@ function initDemoData() {
     {id:"stu_31",name:"孔春博",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-10-25"},
     {id:"stu_32",name:"杨丹",phone:"",event:"田径训练",note:"仅写文化日期，作总体日期",active:true,createdAt:"2026-11-16"},
     {id:"stu_33",name:"毕鹏程",phone:"",event:"田径训练",note:"仅写文化日期，作总体日期",active:true,createdAt:"2026-11-16"},
-    {id:"stu_34",name:"韩雨琪",phone:"",event:"田径训练",note:"10.24-11.24",active:true,createdAt:"2026-10-24"},
+    {id:"stu_34",name:"韩雨琪",phone:"",event:"田径训练",note:"已续费至2026-12-24",active:true,createdAt:"2026-10-24"},
     {id:"stu_35",name:"张瑞",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-14"},
     {id:"stu_36",name:"郑允祺",phone:"",event:"田径训练",note:"文化课全部包含，体考结束；金额未提供",active:true,createdAt:""},
     {id:"stu_37",name:"张圆晟",phone:"",event:"田径训练",note:"历史学员（已离队）",active:false,createdAt:"2026-05-20"},
@@ -343,7 +359,8 @@ function initDemoData() {
     {id:"pay_123",studentId:"stu_125",amount:5500,date:"2026-07-29",days:30,leaveDays:0,expiry:"2026-08-28",note:""},
     {id:"pay_124",studentId:"stu_38",amount:4500,date:"2026-11-23",days:30,leaveDays:0,expiry:"2026-12-23",note:"复课；含训练费+住宿费，不含餐费"},
     {id:"pay_125",studentId:"stu_126",amount:5500,date:"2026-11-23",days:30,leaveDays:0,expiry:"2026-12-23",note:""},
-    {id:"pay_126",studentId:"stu_127",amount:5500,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:""}
+    {id:"pay_126",studentId:"stu_127",amount:5500,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:""},
+    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"}
   ];
   culturePayments = [
     {id:"cp_1",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-11-02",days:30,leaveDays:0,expiry:"2026-12-02",note:""},
