@@ -23,8 +23,10 @@ function loadData() {
         culturePayments = d.culturePayments || [];
         leaves = d.leaves || [];
         students.forEach(function(s) { if (s.active === undefined) s.active = true; });
+        mergeSeedStudents();
         mergeSeedLeaves();
         mergeSeedPayments();
+        mergeSeedCulture();
         applyDataFixes();
         return;
       }
@@ -74,13 +76,48 @@ function mergeSeedLeaves() {
 // 把内置种子缴费记录补录到设备已有数据中（按 id 去重，不覆盖用户操作）
 function mergeSeedPayments() {
   var seeds = [
-    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"}
+    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"},
+    {id:"pay_128",studentId:"stu_7",amount:2800,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:"续费"},
+    {id:"pay_129",studentId:"stu_24",amount:3500,date:"2026-11-28",days:30,leaveDays:0,expiry:"2026-12-28",note:"续费"},
+    {id:"pay_130",studentId:"stu_1",amount:2000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费"},
+    {id:"pay_131",studentId:"stu_2",amount:2000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费"},
+    {id:"pay_132",studentId:"stu_128",amount:3000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:""}
   ];
   var added = false;
   seeds.forEach(function(sp) {
     if (payments.some(function(p) { return p.id === sp.id; })) return;
     if (!students.some(function(s) { return s.id === sp.studentId; })) return;
     payments.push({id:sp.id, studentId:sp.studentId, amount:sp.amount, date:sp.date, days:sp.days, leaveDays:sp.leaveDays, expiry:sp.expiry, note:sp.note});
+    added = true;
+  });
+  if (added) saveData();
+}
+
+// 把内置种子学员补录到设备已有数据中（按姓名去重）
+function mergeSeedStudents() {
+  var seeds = [
+    {id:"stu_128",name:"李金辉",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"}
+  ];
+  var added = false;
+  seeds.forEach(function(ns) {
+    if (students.some(function(s) { return s.name === ns.name; })) return;
+    if (students.some(function(s) { return s.id === ns.id; })) return;
+    students.push({id:ns.id, name:ns.name, phone:ns.phone, event:ns.event, note:ns.note, active:ns.active, createdAt:ns.createdAt});
+    added = true;
+  });
+  if (added) saveData();
+}
+
+// 把内置种子文化课记录补录到设备已有数据中（按 id 去重）
+function mergeSeedCulture() {
+  var seeds = [
+    {id:"cp_17",studentId:"stu_24",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"}
+  ];
+  var added = false;
+  seeds.forEach(function(sc) {
+    if (culturePayments.some(function(c) { return c.id === sc.id; })) return;
+    if (!students.some(function(s) { return s.id === sc.studentId; })) return;
+    culturePayments.push({id:sc.id, studentId:sc.studentId, subject:sc.subject, amount:sc.amount, date:sc.date, days:sc.days, leaveDays:sc.leaveDays, expiry:sc.expiry, note:sc.note});
     added = true;
   });
   if (added) saveData();
@@ -231,7 +268,8 @@ function initDemoData() {
     {id:"stu_124",name:"曲振华",phone:"",event:"田径训练",note:"历史学员（已离队）",active:false,createdAt:"2026-07-29"},
     {id:"stu_125",name:"王正哲",phone:"",event:"田径训练",note:"历史学员（已离队）",active:false,createdAt:"2026-07-29"},
     {id:"stu_126",name:"程帅",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-23"},
-    {id:"stu_127",name:"李金峰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-22"}
+    {id:"stu_127",name:"李金峰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-22"},
+    {id:"stu_128",name:"李金辉",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"}
   ];
   payments = [
     {id:"pay_1",studentId:"stu_1",amount:2000,date:"2026-11-01",days:30,leaveDays:0,expiry:"2026-12-01",note:""},
@@ -360,7 +398,12 @@ function initDemoData() {
     {id:"pay_124",studentId:"stu_38",amount:4500,date:"2026-11-23",days:30,leaveDays:0,expiry:"2026-12-23",note:"复课；含训练费+住宿费，不含餐费"},
     {id:"pay_125",studentId:"stu_126",amount:5500,date:"2026-11-23",days:30,leaveDays:0,expiry:"2026-12-23",note:""},
     {id:"pay_126",studentId:"stu_127",amount:5500,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:""},
-    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"}
+    {id:"pay_127",studentId:"stu_34",amount:4000,date:"2026-11-24",days:30,leaveDays:0,expiry:"2026-12-24",note:"续费"},
+    {id:"pay_128",studentId:"stu_7",amount:2800,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:"续费"},
+    {id:"pay_129",studentId:"stu_24",amount:3500,date:"2026-11-28",days:30,leaveDays:0,expiry:"2026-12-28",note:"续费"},
+    {id:"pay_130",studentId:"stu_1",amount:2000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费"},
+    {id:"pay_131",studentId:"stu_2",amount:2000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费"},
+    {id:"pay_132",studentId:"stu_128",amount:3000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:""}
   ];
   culturePayments = [
     {id:"cp_1",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-11-02",days:30,leaveDays:0,expiry:"2026-12-02",note:""},
@@ -378,7 +421,8 @@ function initDemoData() {
     {id:"cp_13",studentId:"stu_30",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""},
     {id:"cp_14",studentId:"stu_31",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""},
     {id:"cp_15",studentId:"stu_32",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""},
-    {id:"cp_16",studentId:"stu_33",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""}
+    {id:"cp_16",studentId:"stu_33",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""},
+    {id:"cp_17",studentId:"stu_24",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"}
   ];
   leaves = [
     {id:"leave_seed_20261124_1",studentId:"stu_20",leaveDate:"2026-11-24",returnDate:null,totalDays:0,effectiveDays:0}
