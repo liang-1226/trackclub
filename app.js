@@ -29,6 +29,7 @@ function loadData() {
         mergeSeedCulture();
         applyStudentFixes();
         applyDataFixes();
+        applyCultureFixes();
         return;
       }
       // 版本不符，清掉旧数据继续往下走重建
@@ -85,7 +86,7 @@ function mergeSeedPayments() {
     {id:"pay_132",studentId:"stu_128",amount:3000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:""},
     {id:"pay_133",studentId:"stu_14",amount:3000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:"续费"},
     {id:"pay_134",studentId:"stu_9",amount:1500,date:"2026-12-05",days:31,leaveDays:0,expiry:"2027-01-05",note:"续费（提前交）"},
-    {id:"pay_135",studentId:"stu_129",amount:5500,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"训练+吃住"}
+    {id:"pay_135",studentId:"stu_129",amount:5500,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:"训练+吃住"}
   ];
   var added = false;
   seeds.forEach(function(sp) {
@@ -101,7 +102,7 @@ function mergeSeedPayments() {
 function mergeSeedStudents() {
   var seeds = [
     {id:"stu_128",name:"李金鹏",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"},
-    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-12-03"}
+    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"}
   ];
   var added = false;
   seeds.forEach(function(ns) {
@@ -118,7 +119,7 @@ function mergeSeedCulture() {
   var seeds = [
     {id:"cp_17",studentId:"stu_24",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
     {id:"cp_18",studentId:"stu_14",subject:"文化课",amount:800,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
-    {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:""}
+    {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:""}
   ];
   var added = false;
   seeds.forEach(function(sc) {
@@ -147,11 +148,28 @@ function applyStudentFixes() {
   if (changed) saveData();
 }
 
+// 文化课数据修正（按 id 精确匹配）
+function applyCultureFixes() {
+  var fixes = {
+    'cp_19': {date:'2026-11-30', days:30, expiry:'2026-12-30'}
+  };
+  var changed = false;
+  culturePayments.forEach(function(c) {
+    var f = fixes[c.id];
+    if (!f) return;
+    Object.keys(f).forEach(function(k) {
+      if (c[k] !== f[k]) { c[k] = f[k]; changed = true; }
+    });
+  });
+  if (changed) saveData();
+}
+
 // 数据修正补丁：把指定缴费记录改成内置权威值（按 id 精确匹配，支持 金额/日期/天数/到期/备注）
 function applyDataFixes() {
   var fixes = {
     'pay_124': {amount:4500, note:'复课；含训练费+住宿费，不含餐费'},
-    'pay_27':  {date:'2026-11-06', days:30, expiry:'2026-12-06'}
+    'pay_27':  {date:'2026-11-06', days:30, expiry:'2026-12-06'},
+    'pay_135': {date:'2026-11-30', days:30, expiry:'2026-12-30'}
   };
   var changed = false;
   payments.forEach(function(p) {
@@ -294,7 +312,7 @@ function initDemoData() {
     {id:"stu_126",name:"程帅",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-23"},
     {id:"stu_127",name:"李金峰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-22"},
     {id:"stu_128",name:"李金鹏",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"},
-    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-12-03"}
+    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"}
   ];
   payments = [
     {id:"pay_1",studentId:"stu_1",amount:2000,date:"2026-11-01",days:30,leaveDays:0,expiry:"2026-12-01",note:""},
@@ -431,7 +449,7 @@ function initDemoData() {
     {id:"pay_132",studentId:"stu_128",amount:3000,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:""},
     {id:"pay_133",studentId:"stu_14",amount:3000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:"续费"},
     {id:"pay_134",studentId:"stu_9",amount:1500,date:"2026-12-05",days:31,leaveDays:0,expiry:"2027-01-05",note:"续费（提前交）"},
-    {id:"pay_135",studentId:"stu_129",amount:5500,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"训练+吃住"}
+    {id:"pay_135",studentId:"stu_129",amount:5500,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:"训练+吃住"}
   ];
   culturePayments = [
     {id:"cp_1",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-11-02",days:30,leaveDays:0,expiry:"2026-12-02",note:""},
@@ -452,7 +470,7 @@ function initDemoData() {
     {id:"cp_16",studentId:"stu_33",subject:"文化课",amount:1000,date:"2026-11-16",days:30,leaveDays:0,expiry:"2026-12-16",note:""},
     {id:"cp_17",studentId:"stu_24",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
     {id:"cp_18",studentId:"stu_14",subject:"文化课",amount:800,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
-    {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:""}
+    {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:""}
   ];
   leaves = [
     {id:"leave_seed_20261124_1",studentId:"stu_20",leaveDate:"2026-11-24",returnDate:null,totalDays:0,effectiveDays:0}
