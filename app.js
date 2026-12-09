@@ -142,7 +142,10 @@ function mergeSeedCulture() {
 function applyStudentFixes() {
   var fixes = {
     'stu_26': {active:false, note:'已离队（不欠学费）'},
-    'stu_128': {name:'李金鹏'}
+    'stu_128': {name:'李金鹏'},
+    'stu_4':  {active:false, note:'已离队'},
+    'stu_5':  {active:false, note:'已离队'},
+    'stu_6':  {active:false, note:'已离队'}
   };
   var changed = false;
   students.forEach(function(s) {
@@ -194,9 +197,9 @@ function initDemoData() {
     {id:"stu_1",name:"万子钦",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-01"},
     {id:"stu_2",name:"刘毅扬",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-01"},
     {id:"stu_3",name:"孙浩博",phone:"",event:"田径训练",note:"跨年到期",active:true,createdAt:"2026-11-19"},
-    {id:"stu_4",name:"王书禹",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-10-27"},
-    {id:"stu_5",name:"余森",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-10-27"},
-    {id:"stu_6",name:"朱本嵩",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-01"},
+    {id:"stu_4",name:"王书禹",phone:"",event:"田径训练",note:"已离队",active:false,createdAt:"2026-10-27"},
+    {id:"stu_5",name:"余森",phone:"",event:"田径训练",note:"已离队",active:false,createdAt:"2026-10-27"},
+    {id:"stu_6",name:"朱本嵩",phone:"",event:"田径训练",note:"已离队",active:false,createdAt:"2026-11-01"},
     {id:"stu_7",name:"宫景泰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-10-22"},
     {id:"stu_8",name:"胡东辰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-10"},
     {id:"stu_9",name:"马川",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-05"},
