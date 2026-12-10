@@ -90,7 +90,12 @@ function mergeSeedPayments() {
     {id:"pay_136",studentId:"stu_17",amount:4000,date:"2026-11-27",days:30,leaveDays:0,expiry:"2026-12-27",note:"续费"},
     {id:"pay_137",studentId:"stu_12",amount:3000,date:"2026-11-28",days:30,leaveDays:0,expiry:"2026-12-28",note:"续费"},
     {id:"pay_138",studentId:"stu_15",amount:2000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"},
-    {id:"pay_139",studentId:"stu_27",amount:3000,date:"2026-12-06",days:31,leaveDays:0,expiry:"2027-01-06",note:"续费"}
+    {id:"pay_139",studentId:"stu_27",amount:3000,date:"2026-12-06",days:31,leaveDays:0,expiry:"2027-01-06",note:"续费"},
+    {id:"pay_140",studentId:"stu_22",amount:5500,date:"2026-11-26",days:30,leaveDays:0,expiry:"2026-12-26",note:"续费"},
+    {id:"pay_141",studentId:"stu_25",amount:3000,date:"2026-12-08",days:31,leaveDays:0,expiry:"2027-01-08",note:"续费"},
+    {id:"pay_142",studentId:"stu_31",amount:4500,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费（原到期11-25+1周，从12-01起算）"},
+    {id:"pay_143",studentId:"stu_10",amount:2000,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:"续费"},
+    {id:"pay_144",studentId:"stu_130",amount:3000,date:"2026-12-09",days:31,leaveDays:0,expiry:"2027-01-09",note:""}
   ];
   var added = false;
   seeds.forEach(function(sp) {
@@ -106,7 +111,8 @@ function mergeSeedPayments() {
 function mergeSeedStudents() {
   var seeds = [
     {id:"stu_128",name:"李金鹏",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"},
-    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"}
+    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"},
+    {id:"stu_130",name:"胡可豪",phone:"",event:"田径训练",note:"训练12-09起/文化12-11起",active:true,createdAt:"2026-12-09"}
   ];
   var added = false;
   seeds.forEach(function(ns) {
@@ -126,7 +132,9 @@ function mergeSeedCulture() {
     {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:""},
     {id:"cp_20",studentId:"stu_17",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
     {id:"cp_21",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
-    {id:"cp_22",studentId:"stu_15",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"}
+    {id:"cp_22",studentId:"stu_15",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"},
+    {id:"cp_23",studentId:"stu_25",subject:"文化课",amount:1000,date:"2026-12-08",days:31,leaveDays:0,expiry:"2027-01-08",note:"续费"},
+    {id:"cp_24",studentId:"stu_130",subject:"文化课",amount:1000,date:"2026-12-11",days:31,leaveDays:0,expiry:"2027-01-11",note:""}
   ];
   var added = false;
   seeds.forEach(function(sc) {
@@ -322,7 +330,8 @@ function initDemoData() {
     {id:"stu_126",name:"程帅",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-23"},
     {id:"stu_127",name:"李金峰",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-11-22"},
     {id:"stu_128",name:"李金鹏",phone:"",event:"田径训练",note:"",active:true,createdAt:"2026-12-01"},
-    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"}
+    {id:"stu_129",name:"任思远",phone:"",event:"田径训练",note:"6500=训练吃住5500+文化课1000",active:true,createdAt:"2026-11-30"},
+    {id:"stu_130",name:"胡可豪",phone:"",event:"田径训练",note:"训练12-09起/文化12-11起",active:true,createdAt:"2026-12-09"}
   ];
   payments = [
     {id:"pay_1",studentId:"stu_1",amount:2000,date:"2026-11-01",days:30,leaveDays:0,expiry:"2026-12-01",note:""},
@@ -463,7 +472,12 @@ function initDemoData() {
     {id:"pay_136",studentId:"stu_17",amount:4000,date:"2026-11-27",days:30,leaveDays:0,expiry:"2026-12-27",note:"续费"},
     {id:"pay_137",studentId:"stu_12",amount:3000,date:"2026-11-28",days:30,leaveDays:0,expiry:"2026-12-28",note:"续费"},
     {id:"pay_138",studentId:"stu_15",amount:2000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"},
-    {id:"pay_139",studentId:"stu_27",amount:3000,date:"2026-12-06",days:31,leaveDays:0,expiry:"2027-01-06",note:"续费"}
+    {id:"pay_139",studentId:"stu_27",amount:3000,date:"2026-12-06",days:31,leaveDays:0,expiry:"2027-01-06",note:"续费"},
+    {id:"pay_140",studentId:"stu_22",amount:5500,date:"2026-11-26",days:30,leaveDays:0,expiry:"2026-12-26",note:"续费"},
+    {id:"pay_141",studentId:"stu_25",amount:3000,date:"2026-12-08",days:31,leaveDays:0,expiry:"2027-01-08",note:"续费"},
+    {id:"pay_142",studentId:"stu_31",amount:4500,date:"2026-12-01",days:31,leaveDays:0,expiry:"2027-01-01",note:"续费（原到期11-25+1周，从12-01起算）"},
+    {id:"pay_143",studentId:"stu_10",amount:2000,date:"2026-11-22",days:30,leaveDays:0,expiry:"2026-12-22",note:"续费"},
+    {id:"pay_144",studentId:"stu_130",amount:3000,date:"2026-12-09",days:31,leaveDays:0,expiry:"2027-01-09",note:""}
   ];
   culturePayments = [
     {id:"cp_1",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-11-02",days:30,leaveDays:0,expiry:"2026-12-02",note:""},
@@ -487,7 +501,9 @@ function initDemoData() {
     {id:"cp_19",studentId:"stu_129",subject:"文化课",amount:1000,date:"2026-11-30",days:30,leaveDays:0,expiry:"2026-12-30",note:""},
     {id:"cp_20",studentId:"stu_17",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
     {id:"cp_21",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-12-02",days:31,leaveDays:0,expiry:"2027-01-02",note:"续费"},
-    {id:"cp_22",studentId:"stu_15",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"}
+    {id:"cp_22",studentId:"stu_15",subject:"文化课",amount:1000,date:"2026-12-03",days:31,leaveDays:0,expiry:"2027-01-03",note:"续费"},
+    {id:"cp_23",studentId:"stu_25",subject:"文化课",amount:1000,date:"2026-12-08",days:31,leaveDays:0,expiry:"2027-01-08",note:"续费"},
+    {id:"cp_24",studentId:"stu_130",subject:"文化课",amount:1000,date:"2026-12-11",days:31,leaveDays:0,expiry:"2027-01-11",note:""}
   ];
   leaves = [
     {id:"leave_seed_20261124_1",studentId:"stu_20",leaveDate:"2026-11-24",returnDate:null,totalDays:0,effectiveDays:0}
