@@ -99,7 +99,9 @@ function mergeSeedPayments() {
     {id:"pay_145",studentId:"stu_13",amount:4000,date:"2026-12-09",days:30,leaveDays:0,expiry:"2027-01-08",note:"续费（训练费，不含伙食费）"},
     {id:"pay_146",studentId:"stu_21",amount:5500,date:"2026-12-09",days:30,leaveDays:0,expiry:"2027-01-08",note:"续费"},
     {id:"pay_147",studentId:"stu_39",amount:3000,date:"2026-12-14",days:30,leaveDays:0,expiry:"2027-01-13",note:"复课"},
-    {id:"pay_148",studentId:"stu_131",amount:12000,date:"2026-12-11",days:90,leaveDays:0,expiry:"2027-03-11",note:"3个月合计12000"}
+    {id:"pay_148",studentId:"stu_131",amount:12000,date:"2026-12-11",days:90,leaveDays:0,expiry:"2027-03-11",note:"3个月合计12000"},
+    {id:"pay_149",studentId:"stu_19",amount:3000,date:"2026-12-15",days:30,leaveDays:0,expiry:"2027-01-14",note:"续费"},
+    {id:"pay_150",studentId:"stu_32",amount:1200,date:"2026-12-16",days:8,leaveDays:0,expiry:"2026-12-24",note:"补8天训练费(150/天)"}
   ];
   var added = false;
   seeds.forEach(function(sp) {
@@ -489,7 +491,9 @@ function initDemoData() {
     {id:"pay_145",studentId:"stu_13",amount:4000,date:"2026-12-09",days:30,leaveDays:0,expiry:"2027-01-08",note:"续费（训练费，不含伙食费）"},
     {id:"pay_146",studentId:"stu_21",amount:5500,date:"2026-12-09",days:30,leaveDays:0,expiry:"2027-01-08",note:"续费"},
     {id:"pay_147",studentId:"stu_39",amount:3000,date:"2026-12-14",days:30,leaveDays:0,expiry:"2027-01-13",note:"复课"},
-    {id:"pay_148",studentId:"stu_131",amount:12000,date:"2026-12-11",days:90,leaveDays:0,expiry:"2027-03-11",note:"3个月合计12000"}
+    {id:"pay_148",studentId:"stu_131",amount:12000,date:"2026-12-11",days:90,leaveDays:0,expiry:"2027-03-11",note:"3个月合计12000"},
+    {id:"pay_149",studentId:"stu_19",amount:3000,date:"2026-12-15",days:30,leaveDays:0,expiry:"2027-01-14",note:"续费"},
+    {id:"pay_150",studentId:"stu_32",amount:1200,date:"2026-12-16",days:8,leaveDays:0,expiry:"2026-12-24",note:"补8天训练费(150/天)"}
   ];
   culturePayments = [
     {id:"cp_1",studentId:"stu_12",subject:"文化课",amount:1000,date:"2026-11-02",days:30,leaveDays:0,expiry:"2026-12-02",note:""},
